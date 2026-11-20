@@ -120,7 +120,7 @@ package by Bodizar Bhatzov.
      (expand-file-name "data/" user-emacs-directory)))
 #+end_src
 
-Calling use-package with 'emacs as the package target alows top level
+Calling use-package with 'emacs as the package target allows top level
 init overrides of things done in early-init.el or in init.el
 
 #+begin_src emacs-lisp
@@ -1388,7 +1388,10 @@ Return to the subject of previous sessions fast quick.
           (agent-shell-send-region)))
       :config
       ;; ChatGPT-account login, not separately billed API-key authentication.
-      (setq agent-shell-preferred-agent-config 'codex
+      (setq agent-shell-dot-subdir-function
+            (lambda (subdir)
+              (expand-file-name subdir "~/.local/share/agent-shell/"))
+            agent-shell-preferred-agent-config 'codex
             agent-shell-openai-authentication
             (agent-shell-openai-make-authentication :login t)
             agent-shell-openai-codex-acp-command '("codex-acp"))
@@ -1409,6 +1412,8 @@ buffers in emacs. source: [[http://whattheemacsd.com/sane-defaults.el-01.html][M
 
 #+BEGIN_SRC emacs-lisp
   (add-hook 'dired-mode-hook 'auto-revert-mode)
+  ;; Poll disk directly: missed file notifications can leave buffers stale.
+  (setq auto-revert-use-notify nil)
   (global-auto-revert-mode t)
   ;; the mode-line is updated from the emacs VC package, not magit, refresh it.
   (setq auto-revert-check-vc-info t)

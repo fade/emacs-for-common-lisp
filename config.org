@@ -1394,7 +1394,10 @@ Return to the subject of previous sessions fast quick.
             agent-shell-preferred-agent-config 'codex
             agent-shell-openai-authentication
             (agent-shell-openai-make-authentication :login t)
-            agent-shell-openai-codex-acp-command '("codex-acp"))
+            agent-shell-openai-codex-acp-command '("codex-acp")
+            agent-shell-openai-default-model-id "gpt-6.2-sol"
+            agent-shell-openai-default-config-options
+            '(("reasoning_effort" . "medium")))
       ;; Use the adapter's advertised models/modes; do not guess their IDs.
       ;; Completion is already installed by agent-shell itself.
       ;; Leave permission handling at its interactive default.

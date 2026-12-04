@@ -1614,7 +1614,9 @@ person with unusual editor defaults.
     ;; (add-to-list 'aggressive-indent-excluded-modes 'html-mode)
     ;; (add-to-list 'aggressive-indent-excluded-modes 'lisp-mode)
     (add-to-list 'aggressive-indent-excluded-modes 'sly-mrepl-mode)
-    (add-to-list 'aggressive-indent-excluded-modes 'python-mode))
+    (add-to-list 'aggressive-indent-excluded-modes 'python-mode)
+    ;; Re-indenting a live shell buffer on every idle tick loops at full CPU.
+    (add-to-list 'aggressive-indent-excluded-modes 'shell-mode))
 #+end_src
 
 * Mail with mu4e

@@ -2894,7 +2894,8 @@ And here's how we tell Emacs which font we want. See [[https://protesilaos.com/e
     :straight t
     :custom
     (completion-styles '(orderless))
-    (completion-category-overrides '((file (styles . (partial-completion)))))
+    (completion-category-overrides '((file (styles . (partial-completion)))
+                                    (sly-completion (styles . (sly--external-completion)))))
     (completion-category-defaults nil))
 
   ;; metadata around completion selections

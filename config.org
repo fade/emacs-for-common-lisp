@@ -1920,6 +1920,9 @@ perform these tasks.
               (lambda ()
                 (setq-local flycheck-disabled-checkers
                             (cons 'org-lint flycheck-disabled-checkers))))
+    ;; Keep automatic checking out of Org and Common Lisp; it can still be
+    ;; enabled manually when a suitable checker (such as LSP) is available.
+    (setq flycheck-global-modes '(not org-mode lisp-mode))
     (global-flycheck-mode 1))
 
   (use-package flycheck-cython
@@ -2235,7 +2238,7 @@ increasingly obvious that the young'uns won't be brought to IRC.
                 sly-net-coding-system 'utf-8-unix
                 sly-complete-symbol*-fancy t
                 sly-default-lisp 'sbcl
-                common-lisp-hyperspec-root "file:///home/fade/SourceCode/lisp/HyperSpec/")
+                common-lisp-hyperspec-root (concat "file://" (expand-file-name "~/SourceCode/lisp/HyperSpec/")))
         ;; else it's probably darwin, $HOME in /Users
         (setf sly-lisp-implementations
               '((sbcl ("sbcl" "--dynamic-space-size" "4GB"))
@@ -2252,7 +2255,7 @@ increasingly obvious that the young'uns won't be brought to IRC.
               sly-net-coding-system 'utf-8-unix
               sly-complete-symbol*-fancy t
               sly-default-lisp 'sbcl
-              common-lisp-hyperspec-root "file:///home/fade/SourceCode/lisp/HyperSpec/"))
+              common-lisp-hyperspec-root (concat "file://" (expand-file-name "~/SourceCode/lisp/HyperSpec/"))))
       ;; filename translations between emacs and the remote lisp.
       ;; SLY only puts contrib/ on load-path once a connection is set up,
       ;; but the translators below need sly-tramp now.

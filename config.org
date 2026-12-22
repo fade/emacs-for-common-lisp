@@ -1373,35 +1373,35 @@ Return to the subject of previous sessions fast quick.
 [[https://github.com/xenodium/agent-shell][Agent Shell]] provides a native Emacs interface for interacting with LLM agents using the Agent Client Protocol (ACP). It supports Gemini CLI, Claude Code, and other agents.
 
 #+BEGIN_SRC emacs-lisp
-    (use-package agent-shell
-      :straight (agent-shell :type git :host github :repo "xenodium/agent-shell")
-      :commands (agent-shell agent-shell-openai-start-codex)
-      :init
-      (defun agent-shell-send-defun ()
-        "Insert the current defun as context in the project's agent shell.
+  (use-package agent-shell
+    :straight (agent-shell :type git :host github :repo "xenodium/agent-shell")
+    :commands (agent-shell agent-shell-openai-start-codex)
+    :init
+    (defun agent-shell-send-defun ()
+      "Insert the current defun as context in the project's agent shell.
   Leaves the prompt for review rather than submitting it automatically."
-        (interactive)
-        (require 'agent-shell)
-        (save-mark-and-excursion
-          (mark-defun)
-          (activate-mark)
-          (agent-shell-send-region)))
-      :config
-      ;; ChatGPT-account login, not separately billed API-key authentication.
-      (setq agent-shell-dot-subdir-function
-            (lambda (subdir)
-              (expand-file-name subdir "~/.local/share/agent-shell/"))
-            agent-shell-preferred-agent-config 'codex
-            agent-shell-openai-authentication
-            (agent-shell-openai-make-authentication :login t)
-            agent-shell-openai-codex-acp-command '("codex-acp")
-            agent-shell-openai-default-model-id "gpt-6.2-sol"
-            agent-shell-openai-default-config-options
-            '(("reasoning_effort" . "medium")))
-      ;; Use the adapter's advertised models/modes; do not guess their IDs.
-      ;; Completion is already installed by agent-shell itself.
-      ;; Leave permission handling at its interactive default.
-      )
+      (interactive)
+      (require 'agent-shell)
+      (save-mark-and-excursion
+        (mark-defun)
+        (activate-mark)
+        (agent-shell-send-region)))
+    :config
+    ;; ChatGPT-account login, not separately billed API-key authentication.
+    (setq agent-shell-dot-subdir-function
+          (lambda (subdir)
+            (expand-file-name subdir "~/.local/share/agent-shell/"))
+          agent-shell-preferred-agent-config 'codex
+          agent-shell-openai-authentication
+          (agent-shell-openai-make-authentication :login t)
+          agent-shell-openai-codex-acp-command '("codex-acp")
+          agent-shell-openai-default-model-id "gpt-6.1-sol"
+          agent-shell-openai-default-config-options
+          '(("reasoning_effort" . "medium")))
+    ;; Use the adapter's advertised models/modes; do not guess their IDs.
+    ;; Completion is already installed by agent-shell itself.
+    ;; Leave permission handling at its interactive default.
+    )
 #+end_src
 
 * Update Changed File Buffers

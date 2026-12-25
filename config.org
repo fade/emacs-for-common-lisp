@@ -1891,6 +1891,21 @@ perform these tasks.
 #+end_src
 
 * Elisp packages
+** Emacs MCP server
+#+BEGIN_SRC emacs-lisp
+  (use-package mcp-server
+    :straight (:type git :host github :repo "rhblind/emacs-mcp-server"
+               :files ("*.el" "tools/*.el" "mcp-wrapper.py" "mcp-wrapper.sh"))
+    :commands (mcp-server-start-unix mcp-server-stop mcp-server-restart
+               mcp-server-status mcp-server-get-socket-path)
+    :init
+    (setq mcp-server-emacs-tools-enabled 'all
+          mcp-server-socket-directory
+          (expand-file-name "data/mcp-server/" user-emacs-directory)
+          mcp-server-socket-name nil
+          mcp-server-socket-conflict-resolution 'error))
+#+END_SRC
+
 ** Docker
 #+BEGIN_SRC emacs-lisp
   (use-package docker
